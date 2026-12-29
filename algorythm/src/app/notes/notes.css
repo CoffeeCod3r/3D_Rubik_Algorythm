@@ -1,0 +1,79 @@
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2b2f3a;
+  color: #fff;
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+}
+
+.open {
+  width: 100%;
+}
+
+dialog {
+  box-sizing: border-box;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #1f232c;
+  color: #e8eaf0;
+  line-height: 1.55;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+.content {
+  padding: 0 20px 20px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  background: #1f232c;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+h2 {
+  margin: 20px 0 6px;
+  font-size: 1.05rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding-left: 22px;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+code {
+  overflow-wrap: anywhere;
+}

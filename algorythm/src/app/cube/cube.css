@@ -1,0 +1,57 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #15171c;
+  color: #fff;
+}
+
+canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  touch-action: none;
+}
+
+.status {
+  margin: 0;
+  padding: 6px;
+  text-align: center;
+}
+
+.moves,
+.actions {
+  display: grid;
+  gap: 6px;
+  padding: 0 10px 6px;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.actions {
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #2b2f3a;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+}
+
+@media (min-width: 700px) {
+  .moves {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}

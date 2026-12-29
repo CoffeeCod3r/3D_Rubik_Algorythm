@@ -1,0 +1,100 @@
+<button type="button" class="open" aria-haspopup="dialog" (click)="dialog.showModal()">LBL</button>
+
+<dialog #dialog aria-labelledby="lbl-title" (click)="$event.target === dialog && dialog.close()">
+  <div class="content">
+    <header>
+      <h1 id="lbl-title">Metoda LBL</h1>
+      <button type="button" (click)="dialog.close()">Zamknij</button>
+    </header>
+
+    <h2>Co to jest LBL?</h2>
+    <p>
+      LBL to skrót od „Layer By Layer”, czyli „warstwa po warstwie”. To popularna metoda dla
+      początkujących: najpierw układa się pierwszą warstwę, potem środkową, a na końcu ostatnią.
+    </p>
+
+    <h2>Na czym polega?</h2>
+    <p>
+      Duży problem dzieli się na małe etapy. W każdym etapie układa się kilka elementów tak, żeby po
+      jego zakończeniu wszystko, co było gotowe wcześniej, nadal było na swoim miejscu.
+    </p>
+
+    <h2>Trzy rodzaje elementów</h2>
+    <ul>
+      <li>
+        <strong>6 środków</strong>: mają jeden kolor. Obroty ścian ich nie przestawiają, więc to one
+        wyznaczają kolor ściany.
+      </li>
+      <li><strong>12 krawędzi</strong>: mają dwa kolory.</li>
+      <li><strong>8 narożników</strong>: mają trzy kolory.</li>
+    </ul>
+    <p>Układa się więc całe elementy, a nie pojedyncze naklejki.</p>
+
+    <h2>Etapy</h2>
+    <p>Zwykle zaczyna się od białej ściany i trzyma ją potem na dole, a żółtą na górze.</p>
+    <ol>
+      <li>
+        <strong>Biały krzyż</strong>: cztery białe krawędzie wokół białego środka. Ich drugi kolor
+        musi pasować do środka sąsiedniej ściany.
+      </li>
+      <li>
+        <strong>Białe narożniki</strong>: cztery narożniki trafiają między ramiona krzyża. Pierwsza
+        warstwa jest gotowa.
+      </li>
+      <li>
+        <strong>Środkowa warstwa</strong>: cztery krawędzie bez koloru żółtego i białego trafiają na
+        swoje miejsca.
+      </li>
+      <li>
+        <strong>Żółty krzyż</strong>: krawędzie ostatniej warstwy obraca się żółtym do góry.
+      </li>
+      <li>
+        <strong>Miejsca żółtych krawędzi</strong>: ustawia się je tak, żeby pasowały do środków
+        bocznych ścian.
+      </li>
+      <li>
+        <strong>Miejsca żółtych narożników</strong>: każdy trafia do właściwego rogu, nawet jeśli
+        jest jeszcze przekręcony.
+      </li>
+      <li>
+        <strong>Obrót żółtych narożników</strong>: przekręca się je na miejscu i kostka jest
+        ułożona.
+      </li>
+    </ol>
+    <p>Kolejność kroków w ostatniej warstwie bywa różna, zależnie od wersji metody.</p>
+
+    <h2>Dlaczego to działa?</h2>
+    <p>
+      Im więcej jest ułożone, tym mniej można swobodnie ruszać. Dlatego używa się stałych sekwencji
+      ruchów: chwilowo psują gotową część, a potem ją odtwarzają. Na końcu zmienia się tylko to, co
+      miało się zmienić.
+    </p>
+
+    <h2>Zalety i wady</h2>
+    <ul>
+      <li>Łatwo ją zrozumieć i zapamiętać, bo ma mało sekwencji.</li>
+      <li>Po każdym etapie od razu widać, czy się udał.</li>
+      <li>
+        Wymaga wielu ruchów, zwykle ponad 100. Każdą kostkę da się ułożyć w najwyżej 20, ale
+        znalezienie takiego rozwiązania jest dużo trudniejsze.
+      </li>
+    </ul>
+
+    <h2>O czym pamiętać, pisząc własny algorytm?</h2>
+    <ul>
+      <li>Dla każdego etapu przyda się sprawdzenie: „czy ten etap jest już gotowy?”.</li>
+      <li>
+        Element może być na dobrym miejscu, ale źle obrócony. Pozycję i obrót trzeba sprawdzać
+        osobno.
+      </li>
+      <li>
+        W tej aplikacji gestem można obrócić też środkową warstwę, a wtedy środki zmieniają miejsce.
+        Kolor ściany najlepiej odczytywać z jej aktualnego środka.
+      </li>
+      <li>
+        Ruchy są opisane w <code>cube/cube-model.ts</code>: lista <code>MOVES</code> i funkcja
+        <code>invert</code>, która odwraca ruch.
+      </li>
+    </ul>
+  </div>
+</dialog>

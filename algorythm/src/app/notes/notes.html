@@ -1,0 +1,92 @@
+<button type="button" class="open" aria-haspopup="dialog" (click)="dialog.showModal()">Notatki</button>
+
+<dialog #dialog aria-labelledby="notes-title" (click)="$event.target === dialog && dialog.close()">
+  <div class="content">
+    <header>
+      <h1 id="notes-title">Notatki do projektu</h1>
+      <button type="button" (click)="dialog.close()">Zamknij</button>
+    </header>
+
+    <h2>Co to jest Three.js?</h2>
+    <p>
+      Three.js to biblioteka JavaScript do grafiki 3D w przeglądarce. Nazwa pochodzi od „three”
+      (trzy, jak 3D), a nie od „tree” (drzewo).
+    </p>
+
+    <h2>Po co jest w tym projekcie?</h2>
+    <p>
+      Przeglądarka rysuje 3D na karcie graficznej przez WebGL. Pisanie w samym WebGL wymaga dużo
+      kodu: shaderów, buforów i macierzy. Three.js robi to za nas, więc wystarczy powiedzieć „tu
+      stoi czerwona kostka, a stąd patrzy kamera”.
+    </p>
+
+    <h2>Jak działa?</h2>
+    <ul>
+      <li><strong>Scena</strong> (Scene): przestrzeń, w której stoją wszystkie obiekty.</li>
+      <li><strong>Kamera</strong> (PerspectiveCamera): miejsce, z którego patrzymy.</li>
+      <li>
+        <strong>Obiekt</strong> (Mesh): kształt (geometria) plus wygląd (materiał). Każda mała
+        kostka to jeden Mesh.
+      </li>
+      <li><strong>Renderer</strong> (WebGLRenderer): rysuje scenę na elemencie canvas.</li>
+      <li>
+        <strong>Pętla animacji</strong>: rysuje obraz od nowa w każdej klatce, zwykle około 60 razy
+        na sekundę.
+      </li>
+    </ul>
+
+    <h2>Czemu Three.js, a nie coś innego?</h2>
+    <ul>
+      <li>
+        <strong>CSS 3D</strong>: wystarczy do prostej kostki, ale wykrywanie dotkniętej ściany i
+        praca kamery wymagają więcej własnego kodu.
+      </li>
+      <li><strong>Czysty WebGL</strong>: daje pełną kontrolę, ale kodu jest znacznie więcej.</li>
+      <li>
+        <strong>Babylon.js</strong>: też dobry wybór, ale to rozbudowany silnik do gier, a tu tyle
+        nie potrzeba.
+      </li>
+      <li>
+        <strong>Three.js</strong>: ma gotowe wykrywanie kliknięć i obracanie widoku, dużo przykładów
+        i działa z Angularem bez dodatkowych nakładek.
+      </li>
+    </ul>
+
+    <h2>Jak działa nasza kostka?</h2>
+    <ol>
+      <li>Kostka składa się z 26 małych kostek. Środkowej, niewidocznej, nie tworzymy.</li>
+      <li>Po dotknięciu Raycaster wysyła promień z kamery i sprawdza, w którą ścianę trafił.</li>
+      <li>Kierunek przeciągnięcia decyduje, która warstwa się obróci i w którą stronę.</li>
+      <li>Kostki tej warstwy trafiają do wspólnej grupy, która obraca się o 90°.</li>
+      <li>Po obrocie pozycje są zaokrąglane, żeby drobne błędy się nie kumulowały.</li>
+      <li>Kostka jest ułożona, gdy każda ściana ma jeden kolor.</li>
+    </ol>
+
+    <h2>Za co odpowiada Angular?</h2>
+    <p>
+      Za wszystko poza obrazem 3D: przyciski, historię ruchów, status i to okno. Three.js zajmuje
+      się samym rysowaniem kostki.
+    </p>
+
+    <h2>Gdzie szukać w kodzie?</h2>
+    <ul>
+      <li><code>cube/cube-model.ts</code>: zasady ruchów i sprawdzanie ułożenia.</li>
+      <li><code>cube/cube.ts</code>: scena, animacja i dotyk.</li>
+      <li><code>notes/notes.html</code>: treść tych notatek.</li>
+      <li><code>notes/lbl.html</code>: treść notatki o LBL.</li>
+    </ul>
+
+    <h2>Sterowanie</h2>
+    <ul>
+      <li>Przeciągnięcie po kostce (palec lub lewy przycisk myszy) obraca warstwę.</li>
+      <li>Przeciągnięcie po tle obraca całą kostkę.</li>
+      <li>Przytrzymany prawy przycisk myszy obraca całą kostkę z dowolnego miejsca.</li>
+    </ul>
+
+    <h2>Słowniczek ruchów</h2>
+    <p>
+      R – prawa, L – lewa, U – góra, D – dół, F – przód, B – tył. Sama litera to obrót zgodnie z
+      ruchem wskazówek zegara, patrząc na daną ścianę. Apostrof (np. R') to obrót w drugą stronę.
+    </p>
+  </div>
+</dialog>

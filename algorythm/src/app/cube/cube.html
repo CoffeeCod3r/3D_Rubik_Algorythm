@@ -1,0 +1,12 @@
+<canvas #canvas aria-label="Kostka Rubika 3D"></canvas>
+<p class="status" role="status">{{ solved() ? 'Kostka ułożona' : 'Kostka nieułożona' }}</p>
+<div class="moves">
+  @for (name of names; track name) {
+    <button type="button" (click)="play(name)">{{ name }}</button>
+    <button type="button" (click)="play(name, true)">{{ name }}'</button>
+  }
+</div>
+<div class="actions">
+  <button type="button" (click)="scramble()">Mieszaj</button>
+  <button type="button" (click)="undo()" [disabled]="!history().length">Cofnij</button>
+</div>

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "algorythm", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "algorythm", "start"], "port": 4200 }
+  ]
+}
