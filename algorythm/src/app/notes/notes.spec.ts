@@ -1,11 +1,13 @@
 import { Type, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Learn } from './learn';
 import { Lbl } from './lbl';
 import { Notes } from './notes';
 
 const windows: [string, Type<unknown>][] = [
   ['Notes', Notes],
   ['Lbl', Lbl],
+  ['Learn', Learn],
 ];
 
 for (const [name, component] of windows) {

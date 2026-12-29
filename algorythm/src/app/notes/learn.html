@@ -1,0 +1,84 @@
+<button type="button" class="open" aria-haspopup="dialog" (click)="dialog.showModal()">Nauka</button>
+
+<dialog #dialog aria-labelledby="learn-title" (click)="$event.target === dialog && dialog.close()">
+  <div class="content">
+    <header>
+      <h1 id="learn-title">Algorytm od zera</h1>
+      <button type="button" (click)="dialog.close()">Zamknij</button>
+    </header>
+
+    <h2>Co to jest algorytm?</h2>
+    <p>
+      To przepis, jak w kuchni: zrób to, potem to, a jeśli coś się stanie, zrób tamto. Gdy układasz
+      kostkę w rękach, już wykonujesz algorytm. Teraz trzeba go tylko zapisać tak, żeby zrozumiał go
+      komputer.
+    </p>
+
+    <h2>Komputer nie widzi kostki</h2>
+    <p>
+      Ty patrzysz i od razu wiesz, gdzie jest biały klocek. Komputerowi trzeba powiedzieć, żeby
+      sprawdził każde miejsce po kolei: „czy tu jest biały? nie. A tu? tak!”.
+    </p>
+
+    <h2>Wystarczą trzy klocki kodu</h2>
+    <ol>
+      <li>
+        <strong>Lista</strong> (tablica): kilka rzeczy po kolei, na przykład ruchy.
+        <pre>{{ listCode }}</pre>
+      </li>
+      <li>
+        <strong>Jeśli</strong> (if): komputer podejmuje decyzję. To tylko schemat:
+        <pre>{{ ifCode }}</pre>
+      </li>
+      <li>
+        <strong>Powtarzaj</strong> (pętla): zrób coś dla każdego elementu listy.
+        <pre>{{ loopCode }}</pre>
+      </li>
+    </ol>
+
+    <h2>Przykład bez kodu: jeden biały narożnik</h2>
+    <ol>
+      <li>Znajdź biały narożnik.</li>
+      <li>Jeśli jest już na swoim miejscu, zostaw go.</li>
+      <li>Jeśli nie, kręć górą, aż stanie nad swoim miejscem.</li>
+      <li>Powtarzaj R U R' U', aż wskoczy dobrze.</li>
+      <li>Zrób to samo z następnym narożnikiem.</li>
+    </ol>
+    <p>Widzisz „jeśli” i „powtarzaj”? To są dokładnie te klocki, które opisuje lista wyżej.</p>
+
+    <h2>Ćwiczenie 1: niech kostka ruszy sama</h2>
+    <p>W pliku <code>cube/cube.ts</code> znajdź funkcję <code>undo()</code> i wklej pod nią:</p>
+    <pre>{{ exercise1 }}</pre>
+    <p>W pliku <code>cube/cube.html</code> dodaj obok przycisku „Cofnij”:</p>
+    <pre>{{ exercise1Button }}</pre>
+    <p>Kliknij nowy przycisk, a potem zmień litery na liście i zobacz, co się stanie.</p>
+
+    <h2>Ćwiczenie 2: ruch w drugą stronę</h2>
+    <p>Zamień środek funkcji na ruchy R U R' U':</p>
+    <pre>{{ exercise2 }}</pre>
+
+    <h2>Ćwiczenie 3: magia powtarzania</h2>
+    <p>
+      Zacznij od ułożonej kostki. Powtórz te 4 ruchy 6 razy, a kostka sama wróci do ułożonej:
+    </p>
+    <pre>{{ exercise3 }}</pre>
+
+    <h2>Co potem?</h2>
+    <p>
+      Dopiero gdy ćwiczenia pójdą Ci łatwo, naucz komputer szukać jednego klocka. Potem ułóż jedną
+      krawędź białego krzyża, a później resztę. Zawsze jedna mała rzecz naraz.
+    </p>
+
+    <h2>Filmy</h2>
+    <ul>
+      @for (video of videos; track video.id) {
+        <li>
+          <a [href]="'https://www.youtube.com/watch?v=' + video.id" target="_blank" rel="noopener">{{
+            video.title
+          }}</a>
+          – {{ video.author }} ({{ video.note }})
+        </li>
+      }
+    </ul>
+  </div>
+</dialog>

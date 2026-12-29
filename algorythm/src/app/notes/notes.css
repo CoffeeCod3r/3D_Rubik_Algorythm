@@ -77,3 +77,16 @@ li + li {
 code {
   overflow-wrap: anywhere;
 }
+
+pre {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #15171c;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+a {
+  color: #8ab4ff;
+}
