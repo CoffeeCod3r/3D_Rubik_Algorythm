@@ -1,12 +1,36 @@
 <canvas #canvas aria-label="Kostka Rubika 3D"></canvas>
 <p class="status" role="status">{{ solved() ? 'Kostka ułożona' : 'Kostka nieułożona' }}</p>
-<div class="moves">
-  @for (name of names; track name) {
-    <button type="button" (click)="play(name)">{{ name }}</button>
-    <button type="button" (click)="play(name, true)">{{ name }}'</button>
-  }
-</div>
-<div class="actions">
+@if (lblOtwarte()) {
+  <section class="lbl" aria-label="Algorytm LBL">
+    <ol>
+      @for (etap of etapy; track etap.nazwa; let i = $index) {
+        <li [class.gotowy]="i < nastepny()" [class.teraz]="i === nastepny()">
+          <span>{{ i + 1 }}. {{ etap.nazwa }}</span>
+          <span>{{ i < nastepny() ? '✓' : wyniki()[i] + '/4' }}</span>
+        </li>
+      }
+    </ol>
+    <p role="status">{{ wynik()?.komunikat ?? 'Pomieszaj kostkę i uruchom etap.' }}</p>
+    @if (wynik()?.nazwy?.length) {
+      <p class="ruchy">Ruchy ({{ wynik()!.nazwy.length }}): {{ wynik()!.nazwy.join(' ') }}</p>
+    }
+    <div class="actions">
+      <button type="button" (click)="lbl(false)">Następny etap</button>
+      <button type="button" (click)="lbl(true)">Wszystkie etapy</button>
+    </div>
+  </section>
+} @else {
+  <div class="moves">
+    @for (name of names; track name) {
+      <button type="button" (click)="play(name)">{{ name }}</button>
+      <button type="button" (click)="play(name, true)">{{ name }}'</button>
+    }
+  </div>
+}
+<div class="actions main">
   <button type="button" (click)="scramble()">Mieszaj</button>
   <button type="button" (click)="undo()" [disabled]="!history().length">Cofnij</button>
+  <button type="button" [attr.aria-expanded]="lblOtwarte()" (click)="lblOtwarte.set(!lblOtwarte())">
+    LBL
+  </button>
 </div>

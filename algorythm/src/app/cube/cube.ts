@@ -3,6 +3,7 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   inject,
   signal,
   viewChild,
@@ -32,10 +33,12 @@ import {
   isSolved,
   swipeToMove,
 } from './cube-model';
+import { ETAPY, Wynik, ktoryEtap, policz, uruchom } from './robot';
 
+// Kolory naklejek: czerwony, pomarańczowy, biały, żółty, zielony, niebieski.
 const COLORS = [0xc41e3a, 0xff5800, 0xffffff, 0xffd500, 0x009b48, 0x0046ad];
-const TURN_MS = 180;
-const SWIPE_PX = 12;
+const TURN_MS = 180; // ile milisekund trwa jeden ruch
+const SWIPE_PX = 12; // o ile pikseli trzeba przeciągnąć, żeby ruszyć warstwę
 
 @Component({
   selector: 'app-cube',
@@ -43,16 +46,24 @@ const SWIPE_PX = 12;
   styleUrl: './cube.css',
 })
 export class Cube {
-  protected readonly names = Object.keys(MOVES);
-  protected readonly history = signal<Move[]>([]);
-  protected readonly solved = signal(true);
+  protected readonly names = Object.keys(MOVES); // litery na przyciskach: R, L, U...
+  protected readonly history = signal<Move[]>([]); // wykonane ruchy, potrzebne do „Cofnij”
+  protected readonly solved = signal(true); // czy kostka jest ułożona
+
+  // Panel LBL
+  protected readonly etapy = ETAPY;
+  protected readonly lblOtwarte = signal(false);
+  protected readonly wyniki = signal(ETAPY.map(() => 4)); // ile z 4 klocków etapu jest dobrze
+  protected readonly nastepny = computed(() => ktoryEtap(this.wyniki())); // numer etapu do zrobienia
+  protected readonly wynik = signal<Wynik | undefined>(undefined); // co zrobił ostatnio algorytm
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly destroyRef = inject(DestroyRef);
   private readonly scene = new Scene();
   private readonly camera = new PerspectiveCamera(40, 1, 0.1, 100);
-  private readonly queue: Move[] = [];
-  private cubies: Mesh[] = [];
+  private readonly queue: Move[] = []; // ruchy, które czekają na swoją kolej
+  private cubies: Mesh[] = []; // lista 26 klocków
+  // Ruch, który właśnie się animuje. Puste, gdy kostka stoi.
   private active?: { move: Move; pivot: Group; start: number };
   private controls!: OrbitControls;
 
@@ -61,10 +72,15 @@ export class Cube {
     afterNextRender(() => this.init());
   }
 
+  /**
+   * Wykonuje ruch, np. play('R'), a play('R', true) to R'.
+   * Uwaga: ruch tylko trafia do kolejki. Klocki zmienią miejsce dopiero po animacji.
+   */
   protected play(name: string, prime = false): void {
     this.push(prime ? invert(MOVES[name]) : MOVES[name]);
   }
 
+  /** Miesza kostkę: 20 losowych ruchów, nigdy dwa razy z rzędu ta sama ściana. */
   protected scramble(): void {
     let previous = '';
     for (let i = 0; i < 20; i++) {
@@ -74,6 +90,7 @@ export class Cube {
     }
   }
 
+  /** Cofa ostatni ruch, czyli robi go w drugą stronę. */
   protected undo(): void {
     const last = this.history().at(-1);
     if (!last) return;
@@ -81,11 +98,21 @@ export class Cube {
     this.queue.push(invert(last));
   }
 
+  /** Uruchamia Twój algorytm z moj-lbl.ts: jeden etap albo wszystkie po kolei. */
+  protected lbl(wszystkie: boolean): void {
+    if (this.busy()) return; // kostka jeszcze się rusza
+    const wynik = uruchom(this.cubies, wszystkie);
+    this.wynik.set(wynik);
+    wynik.ruchy.forEach((ruch) => this.push(ruch)); // teraz pokazujemy te ruchy na ekranie
+  }
+
+  /** Zapisuje ruch w historii i dodaje go do kolejki. */
   private push(move: Move): void {
     this.history.update((h) => [...h, move]);
     this.queue.push(move);
   }
 
+  /** Przygotowuje scenę 3D: klocki, kamerę, sterowanie i pętlę rysowania. */
   private init(): void {
     const el = this.canvas().nativeElement;
     const renderer = new WebGLRenderer({ canvas: el, antialias: true, alpha: true });
@@ -118,6 +145,7 @@ export class Cube {
     });
     resize.observe(el);
 
+    // Ten kawałek działa w kółko, zwykle około 60 razy na sekundę.
     renderer.setAnimationLoop((time) => {
       this.animate(time);
       this.controls.update();
@@ -134,6 +162,7 @@ export class Cube {
     });
   }
 
+  /** Przesuwa animację o jedną klatkę, a gdy ruch się skończy, bierze następny z kolejki. */
   private animate(time: number): void {
     if (!this.active) {
       const move = this.queue.shift();
@@ -149,8 +178,10 @@ export class Cube {
     finishMove(this.scene, pivot, move);
     this.active = undefined;
     this.solved.set(isSolved(this.cubies));
+    this.wyniki.set(policz(this.cubies));
   }
 
+  /** Obsługuje przeciąganie palcem lub myszą po kostce. */
   private bindDrag(el: HTMLCanvasElement): void {
     const ray = new Raycaster();
     let pointer: number | undefined;
@@ -202,6 +233,7 @@ export class Cube {
     el.addEventListener('pointercancel', end);
   }
 
+  /** Czy kostka jeszcze się rusza albo ma coś w kolejce? */
   private busy(): boolean {
     return !!this.active || this.queue.length > 0;
   }

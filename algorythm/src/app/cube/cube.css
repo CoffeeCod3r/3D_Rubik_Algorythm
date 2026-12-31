@@ -29,7 +29,56 @@ canvas {
 
 .actions {
   grid-template-columns: 1fr 1fr;
+}
+
+.main {
+  grid-template-columns: repeat(3, 1fr);
   padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.lbl ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+  font-size: 13px;
+}
+
+.lbl li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #20232b;
+}
+
+.lbl .gotowy {
+  color: #6fdc8c;
+}
+
+.lbl .teraz {
+  border-color: #ffd500;
+}
+
+.lbl p {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.lbl .ruchy {
+  max-height: 3.6em;
+  padding-top: 0;
+  overflow-y: auto;
+}
+
+button[aria-expanded='true'] {
+  background: #4a5268;
 }
 
 button {
